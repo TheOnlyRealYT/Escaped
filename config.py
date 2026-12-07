@@ -21,6 +21,9 @@ RUN_MULTIPLIER = 2.3
 # Interaction (used by Pair B)
 INTERACT_DISTANCE = 2.0   # meters
 INTERACT_ANGLE = 30.0     # degrees from the view direction
+INTERACT_KEY = "e"        # lowercase
+MESSAGE_SECONDS = 3.0     # how long an on-screen message stays
+MAX_MESSAGES = 3          # how many messages show at once
 
 # Rendering limits from the design doc
 MAX_LIGHTS = 8
