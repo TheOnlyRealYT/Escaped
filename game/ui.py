@@ -39,7 +39,14 @@ RED = (1.0, 0.35, 0.3, 1.0)
 PANEL = (0.04, 0.04, 0.06, 0.78)
 PANEL_EDGE = (0.8, 0.8, 0.85, 0.9)
 
-CHAR_WIDTH = {FONT_SMALL: 7, FONT: 10, FONT_BIG: 14}   # used only if GLUT cannot measure text
+def _fallback_char_width(font):
+    """Only used if GLUT cannot measure text. (Font handles are ctypes objects:
+    newer Pythons cannot hash them, so they must not be dict keys.)"""
+    if font is FONT_SMALL:
+        return 7
+    if font is FONT_BIG:
+        return 14
+    return 10
 
 
 # ---------------------------------------------------------------- small drawing helpers
@@ -68,7 +75,7 @@ def _text_width(text, font):
     try:
         return glutBitmapLength(font, text.encode("latin-1", "replace"))
     except Exception:
-        return len(text) * CHAR_WIDTH.get(font, 10)
+        return len(text) * _fallback_char_width(font)
 
 
 def _text(x, y, text, color=WHITE, font=FONT):
